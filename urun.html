@@ -23,7 +23,7 @@ h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:500;line-heig
 :focus-visible{outline:2px solid var(--red2);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<meta name="claude:search" content="İzmir Çiçek Malzemeleri katalog sitesinin ürün sayfası. Seçilen ürünün görseli, stok durumu, renk seçenekleri, teknik bilgileri, kullanım ve bakım önerileri ile benzer ürünler gösterilir; ziyaretçi WhatsApp üzerinden ürün hakkında bilgi isteyebilir.">
+<meta name="claude:search" content="İzmir Çiçek Malzemeleri mağazasının ürün sayfası. Seçilen ürünün görseli, KDV dahil fiyatı, stok durumu, renk seçenekleri ve teknik bilgileri gösterilir; ziyaretçi adet seçip ürünü sepete ekleyebilir ve siparişi WhatsApp ile tamamlayabilir.">
 </head>
 <body>
 
@@ -50,15 +50,15 @@ header.solid{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-fi
 .logo .m svg{width:18px;height:34px}
 .logo b{font-family:"Bodoni Moda",serif;font-weight:400;font-size:23px;line-height:1;display:block}
 .logo small{display:block;font-size:11px;letter-spacing:.24em;opacity:.65;margin-top:3px}
-.nv{display:flex;align-items:center;gap:30px;font-size:14px}
+.nv{display:flex;align-items:center;gap:26px;font-size:14px}.nv .cta{margin-left:4px}
 .nv a{opacity:.8}.nv a:hover{opacity:1}
 .cta{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--red);color:#fff!important;opacity:1!important;font-size:14px;font-weight:500;border:0}
 .cta:hover{background:var(--red2)}.cta svg{width:18px;height:18px}
-@media(max-width:820px){.nv a:not(.cta){display:none}.cta span{display:none}.cta{padding:0 13px}}
+@media(max-width:820px){.nv{gap:8px}.nv a:not(.cta){display:none}.cta span{display:none}.cta{padding:0 13px}}
 </style>
 <header id="hdr" class="solid" data-fixed="1"><div class="wrap hd">
  <a href="index.html" class="logo" aria-label="İzmir Çiçek Malzemeleri"><span class="m"><svg><use href="#kule"/></svg></span><span><b>İzmir Çiçek</b><small>MALZEMELERİ</small></span></a>
- <nav class="nv"><a href="index.html#kategoriler">Kategoriler</a><a href="index.html#katalog">Katalog</a><a href="index.html#hakkimizda">Hakkımızda</a><a href="index.html#iletisim">İletişim</a><a class="cta" href="https://wa.me/900000000000"><svg><use href="#wa"/></svg><span>WhatsApp</span></a></nav>
+ <nav class="nv"><a href="index.html#kategoriler">Kategoriler</a><a href="index.html#katalog">Katalog</a><a href="index.html#hakkimizda">Hakkımızda</a><a href="index.html#iletisim">İletişim</a><a class="cta" href="https://wa.me/900000000000"><svg><use href="#wa"/></svg><span>WhatsApp</span></a><button class="cb" id="cartBtn" aria-label="Sepeti aç"><svg viewBox="0 0 24 24"><path d="M3 4h2.2l2.2 10.5h10.4L20 7.5H6.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.5" fill="currentColor"/><circle cx="17" cy="19" r="1.5" fill="currentColor"/></svg><span>Sepet</span><i id="cartN">0</i></button></nav>
 </div></header>
 
 
@@ -95,13 +95,22 @@ main{padding-top:76px}
 .qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:8px}
 .qs div{padding:14px 16px}.qs div+div{border-left:1px solid var(--line)}
 .qs small{display:block;font-size:12px;color:var(--mute)}.qs b{font-weight:500;font-size:15px}
+.prc{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.prc b{font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(36px,3.6vw,46px);line-height:1}
+.prc s{color:var(--mute);font-size:17px}.prc .ind{font-size:12px;font-weight:600;color:#fff;background:var(--red2);padding:4px 9px;border-radius:999px;align-self:center}
+.prc small{width:100%;font-size:13px;color:var(--mute)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;min-height:54px}
+.qty button{width:48px;height:52px;border:0;background:none;color:var(--ink);font-size:20px;border-radius:50%}
+.qty span{min-width:30px;text-align:center;font-weight:600}
 .ac{display:flex;gap:10px;flex-wrap:wrap}
+.ac .add2{flex:1 1 200px;justify-content:center}
+.wa2{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);border-bottom:1px solid currentColor;align-self:flex-start}.wa2 svg{width:16px;height:16px;color:#25a35a}
 .ac .cta{min-height:54px;padding:0 28px;font-size:15px}
 .ac .cta.alt{background:var(--ink);color:var(--bg)!important}
 .ac .tel{display:inline-flex;align-items:center;min-height:54px;padding:0 22px;border-radius:999px;border:1px solid var(--line);font-size:15px;white-space:nowrap}
 .note2{font-size:13px;color:var(--mute);margin:-6px 0 0}
 @media(max-width:860px){.pd{grid-template-columns:1fr}.gal{position:static}.big{aspect-ratio:1.1}}
-@media(max-width:480px){.qs{grid-template-columns:1fr}.qs div+div{border-left:0;border-top:1px solid var(--line)}.ac .cta,.ac .tel{width:100%;justify-content:center}}
+@media(max-width:480px){.qs{grid-template-columns:1fr}.qs div+div{border-left:0;border-top:1px solid var(--line)}.ac .cta{width:100%;justify-content:center}}
 .spec{background:var(--tile)}
 .sg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .blk{background:var(--bg);border-radius:8px;padding:clamp(22px,3vw,34px)}
@@ -128,19 +137,28 @@ main{padding-top:76px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,100px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-size:14px;z-index:60;transition:.3s}
 .toast.show{transform:translate(-50%,0)}
 .dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--d)}
-.pc{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:14px}
-.pc .im{position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:var(--bg)}
+.pc{display:flex;flex-direction:column;gap:12px}
+.pc .pl{display:flex;flex-direction:column;gap:14px}
+.pc .im{position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:var(--bg);display:block}
 .pc .im svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .pc:hover .im svg{transform:scale(1.06)}
 .pc.out .im svg{filter:grayscale(1);opacity:.45}
 .tg{position:absolute;top:12px;left:12px;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--red);color:#fff}
 .stk{position:absolute;right:12px;top:12px;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;padding:5px 10px 5px 8px;border-radius:999px;background:color-mix(in srgb,var(--bg) 90%,transparent);color:var(--ink);backdrop-filter:blur(6px)}
 .pc .vw{position:absolute;left:12px;right:12px;bottom:12px;text-align:center;font-size:13px;padding:11px;border-radius:999px;background:var(--bg);color:var(--ink);opacity:0;transform:translateY(8px);transition:.3s}
-.pc:hover .vw,.pc:focus-visible .vw{opacity:1;transform:none}
+.pc:hover .vw,.pc .pl:focus-visible .vw{opacity:1;transform:none}
 .pc .meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mute);margin-bottom:3px}
 .pc h3{font-family:Jost,sans-serif;font-weight:500;font-size:15px;line-height:1.4;letter-spacing:0}
 .sws{display:flex;gap:4px;margin-top:8px}.sws i{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
-.pc:focus-visible .im{outline:2px solid var(--red2);outline-offset:3px}
+.pr{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.pf{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px}
+.pf b{font-size:18px;font-weight:600;white-space:nowrap}.pf s{font-size:13px;color:var(--mute);white-space:nowrap}
+.pf small{width:100%;font-size:11px;color:var(--mute)}
+.add{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 16px 0 13px;border-radius:999px;border:0;background:var(--red);color:#fff;font-size:13px;font-weight:500}
+.add:hover{background:var(--red2)}.add svg{width:18px;height:18px}
+.add.off{background:var(--tile);color:var(--mute);cursor:not-allowed;padding:0 14px}
+.pc .pl:focus-visible{outline:none}.pc .pl:focus-visible .im{outline:2px solid var(--red2);outline-offset:3px}
+@media(max-width:640px){.add span{display:none}.add{padding:0;width:42px;justify-content:center}.add.off{width:auto;padding:0 10px;font-size:11px}.pf b{font-size:16px}}
 footer{border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:26px}
 footer .logo{color:var(--ink)}
@@ -154,6 +172,7 @@ footer .logo{color:var(--ink)}
  <span>© 2026 İzmir Çiçek Malzemeleri</span>
 </div></footer>
 <script src="data.js"></script>
+<script src="cart.js"></script>
 <script>
 {
 const msg={v:'hakkında bilgi almak istiyorum.',a:'hakkında bilgi almak istiyorum. Stok durumu nedir?',y:'stoka girdiğinde haber verir misiniz?',s:'için ön talepte bulunmak istiyorum.'};
@@ -182,15 +201,17 @@ function show(){
     <p class="ds">${esc(p.n)}, ${c.ku.toLocaleLowerCase('tr')} için tercih edilen ${c.n.toLocaleLowerCase('tr')} ürünlerimizden biri. ${p.pk} olarak satılır; toptan alımlarda adetli fiyat uygulanır.</p>
     <div><span class="lbl">Renk seçenekleri</span><div class="cl">${cols(p).map(n=>`<em>${SW[n]?`<i style="background:${SW[n]}"></i>`:''}${esc(n)}</em>`).join('')}</div></div>
     <div class="qs"><div><small>Ölçü</small><b>${esc(p.ol)}</b></div><div><small>Paket</small><b>${esc(p.pk)}</b></div><div><small>Min. sipariş</small><b>${esc(p.min)}</b></div></div>
-    <div class="ac"><a class="cta${p.st==='y'?' alt':''}" href="https://wa.me/${WA}?text=${encodeURIComponent(`Merhaba, ${p.kod} kodlu "${p.n}" ürünü ${msg[p.st]}`)}"><svg><use href="#wa"/></svg>${btn[p.st]}</a><span class="tel">0 (232) 000 00 00</span></div>
-    <p class="note2">Fiyat bilgisi için WhatsApp'tan ürün koduyla yazmanız yeterli.</p>
+    <div class="prc"><b>${tl(p.f)}</b>${p.e?`<s>${tl(p.e)}</s><span class="ind">%${Math.round((1-p.f/p.e)*100)} indirim</span>`:''}<small>KDV dahil · ${esc(p.pk)} fiyatıdır</small></div>
+    <div class="ac">${satilir(p)?`<span class="qty"><button id="qm" aria-label="Azalt">−</button><span id="qv">1</span><button id="qp" aria-label="Arttır">+</button></span><button class="cta add2" data-add="${p.id}" data-qsel="#qv">${ICART}Sepete ekle</button>`:`<a class="cta${p.st==='y'?' alt':''} add2" href="https://wa.me/${WA}?text=${encodeURIComponent(`Merhaba, ${p.kod} kodlu "${p.n}" ürünü ${msg[p.st]}`)}"><svg><use href="#wa"/></svg>${btn[p.st]}</a>`}</div>
+    ${satilir(p)?`<a class="wa2" href="https://wa.me/${WA}?text=${encodeURIComponent(`Merhaba, ${p.kod} kodlu "${p.n}" ürünü ${msg[p.st]}`)}"><svg><use href="#wa"/></svg>Toptan fiyat için WhatsApp'tan sorun</a>`:''}
+    <p class="note2">${tl(UCRETSIZ_KARGO)} ve üzeri siparişlerde kargo bizden. Sepetinizi WhatsApp ile bize iletirsiniz, sipariş için sizinle iletişime geçeriz.</p>
    </div>
   </div>
  </div>
  <section class="spec sec2"><div class="wrap">
   <div class="sh2"><h2>Ürün detayları</h2></div>
   <div class="sg">
-   <div class="blk"><h2>Ürün bilgileri</h2><dl>${[['Ürün kodu',p.kod],['Kategori',c.n],['Ölçü',p.ol],['Paket içeriği',p.pk],['Malzeme',c.mz],['Menşei',c.mn],['Renk seçeneği',cols(p).length+' renk'],['Satış şekli','Toptan ve perakende']].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl></div>
+   <div class="blk"><h2>Ürün bilgileri</h2><dl>${[['Ürün kodu',p.kod],['Kategori',c.n],['Ölçü',p.ol],['Paket içeriği',p.pk],['Malzeme',c.mz],['Menşei',c.mn],['Renk seçeneği',cols(p).length+' renk'],['Satış şekli','Toptan ve perakende'],['Fiyat',tl(p.f)+' (KDV dahil)']].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl></div>
    <div class="blk"><h2>Özellikler</h2><ul>${p.ft.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>
    <div class="blk"><h2>Kullanım ve bakım</h2><p><b>Kullanım alanı:</b> ${esc(c.ku)}</p><p><b>Bakım:</b> ${esc(c.ba)}</p></div>
    <div class="blk"><h2>Sipariş ve teslimat</h2><dl><dt>Minimum sipariş</dt><dd>${esc(p.min)}</dd><dt>Toptan alım</dt><dd>Adetli alımlarda özel fiyat</dd><dt>Gönderim</dt><dd>81 ile anlaşmalı kargo</dd><dt>Showroom</dt><dd>Kemeraltı, Konak / İzmir</dd><dt>Çalışma saatleri</dt><dd>Pzt – Cmt, 09:00 – 19:00</dd></dl></div>
@@ -203,6 +224,7 @@ function show(){
  </div></section>`;
  scrollTo(0,0);
 }
+document.addEventListener('click',e=>{const v=$('#qv');if(!v)return;if(e.target.id==='qm')v.textContent=Math.max(1,+v.textContent-1);if(e.target.id==='qp')v.textContent=Math.min(999,+v.textContent+1)});
 document.addEventListener('click',async e=>{if(e.target.id!=='cp')return;try{await navigator.clipboard.writeText(cur.kod);toast(cur.kod+' kopyalandı')}catch(err){toast('Ürün kodu: '+cur.kod)}});
 addEventListener('hashchange',show);
 show();

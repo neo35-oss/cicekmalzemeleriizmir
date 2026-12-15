@@ -1,5 +1,10 @@
 /* İzmir Çiçek Malzemeleri — ortak ürün verisi (index.html ve urun.html kullanır) */
-const WA='900000000000';
+/* ---- FİRMA AYARLARI (örnek değerler: gerçekleriyle değiştirin) ---- */
+const WA='900000000000';              // WhatsApp numarası, başında 90, boşluksuz
+const TEL='0 (232) 000 00 00';
+const KURULUS=2005;                   // firmanın kuruluş yılı
+const UCRETSIZ_KARGO=10000;           // bu tutar ve üzeri siparişlerde kargo firmaya ait (₺)
+/* ------------------------------------------------------------------ */
 const C=[
  ['yapay','Yapay Çiçekler','#9b1426','Polyester kumaş yaprak, telli plastik sap','İthal','Buket, aranjman, vitrin ve ev dekorasyonu','Tozunu yumuşak fırça ya da soğuk fön ile alın. Uzun süre doğrudan güneşte bırakmayın; renk solabilir.'],
  ['yesil','Yapay Yeşillik & Dallar','#4a6b45','Polyester yaprak, telli plastik dal','İthal','Aranjman dolgusu, duvar ve masa dekoru','Dalları istenen forma bükülebilir. Nemli bezle silinebilir.'],
@@ -83,6 +88,11 @@ const P=[
  ['hediye','Mini Peluş Ayı','Krem, Kahve','12 cm','12 adet','','v','12 adet','Buket ve kutuya takılabilir'],
  ['hediye','Not Kartı Seti','Beyaz, Kraft','9 × 6 cm','50 adet','','v','1 paket','Zarflı|Kişiye özel baskıya uygun']
 ].map((r,i)=>({id:i+1,cat:r[0],n:r[1],col:r[2],ol:r[3],pk:r[4],tag:r[5],st:r[6],min:r[7],ft:r[8].split('|'),kod:'İÇM-'+String(1000+i*7)}));
+/* KDV dahil paket fiyatları (₺) — örnek; [fiyat, eski fiyat] */
+[[690],[1290],[1150],[1740,1990],[960],[780],[1020],[850],[1140],[1380],[2160,2480],[1480],[1260],[640],[450],[220],[340],[1320],[2480,2790],[950],[1290],[870],[560],[750],[1450,1690],[690],[420],[160],[780],[590],[380],[260],[890],[240],[540],[460],[720],[150]].forEach(([f,e],i)=>{P[i].f=f;P[i].e=e||0});
+const tl=n=>n.toLocaleString('tr-TR')+' ₺';
+const satilir=p=>p.st==='v'||p.st==='a';
+const ICART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.2 10.5h10.4L20 7.5H6.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="9" cy="19" r="1.5" fill="currentColor"/><circle cx="17" cy="19" r="1.5" fill="currentColor"/></svg>';
 
 const cat=id=>C.find(c=>c.id===id);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -92,5 +102,5 @@ const badge=p=>`<span class="stk"><i class="dot" style="--d:${ST[p.st].d}"></i>$
 
 const $=s=>document.querySelector(s);
 const plink=p=>'urun.html#p-'+p.id;
-const card=p=>`<a class="pc${p.st==='y'?' out':''}" href="${plink(p)}"><span class="im">${art(p)}${p.tag?`<span class="tg">${p.tag}</span>`:''}${badge(p)}<span class="vw">Ürünü incele</span></span><span><span class="meta"><span>${cat(p.cat).n}</span><span>${p.kod}</span></span><h3>${p.n}</h3><span class="sws">${cols(p).filter(n=>SW[n]).slice(0,5).map(n=>`<i style="background:${SW[n]}" title="${n}"></i>`).join('')}</span></span></a>`;
+const card=p=>`<article class="pc${p.st==='y'?' out':''}"><a class="pl" href="${plink(p)}"><span class="im">${art(p)}${p.tag?`<span class="tg">${p.tag}</span>`:''}${badge(p)}<span class="vw">Ürünü incele</span></span><span><span class="meta"><span>${cat(p.cat).n}</span><span>${p.kod}</span></span><h3>${p.n}</h3><span class="sws">${cols(p).filter(n=>SW[n]).slice(0,5).map(n=>`<i style="background:${SW[n]}" title="${n}"></i>`).join('')}</span></span></a><div class="pr"><span class="pf"><b>${tl(p.f)}</b>${p.e?`<s>${tl(p.e)}</s>`:''}<small>KDV dahil · ${p.pk}</small></span>${satilir(p)?`<button class="add" data-add="${p.id}" aria-label="${p.n} sepete ekle">${ICART}<span>Ekle</span></button>`:`<button class="add off" disabled>${p.st==='y'?'Tükendi':'Yakında'}</button>`}</div></article>`;
 const onScrollHeader=()=>{const h=$('#hdr');if(!h||h.dataset.fixed)return;const f=()=>h.classList.toggle('solid',scrollY>40);addEventListener('scroll',f,{passive:true});f()};
