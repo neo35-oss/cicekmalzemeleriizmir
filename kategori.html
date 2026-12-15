@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kategori · İzmir Çiçek Malzemeleri</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sakin, özenli, premium bir showroom
+   IDEA: Kemeraltı'nda karanlık vitrinli butik bir çiçek malzemesi showroom'u
+   PICTURE: siyah zeminde bordo ışık altında ince çizgili Saat Kulesi ve tek kırmızı gül
+   COLOUR and TYPE: siyah #0c0a0a, bordo #6e0b16, beyaz; Bodoni Moda başlık + Jost metin
+   LAYOUT: ince header, tam ekran koyu hero, kategori listesi, filtreli katalog, iletişim, footer */
+:root{color-scheme:light dark;--red:#6e0b16;--red2:#9b1426;--bg:light-dark(#ffffff,#0c0a0a);--ink:light-dark(#121010,#f2eeee);--mute:light-dark(#77706f,#9a9090);--line:light-dark(#ebe6e6,#231d1d);--tile:light-dark(#f5f2f1,#151111)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;color:inherit}
+h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:500;line-height:1.04;text-wrap:balance;margin:0;letter-spacing:-.02em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<meta name="claude:search" content="İzmir Çiçek Malzemeleri mağazasının kategori sayfası. Seçilen kategorinin ürünleri KDV dahil fiyatlarıyla listelenir; ziyaretçi stok durumu ve fiyat aralığına göre süzebilir, sıralayabilir, kategori içinde arama yapabilir ve ürünleri sepete ekleyebilir.">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="kule" viewBox="0 0 40 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+  <path d="M20 2v5M17 10l3-3 3 3"/><path d="M15 10h10v6H15zM13 16h14"/>
+  <path d="M15 16h10v14H15z"/><circle cx="20" cy="23" r="3.6"/><path d="M20 21v2l1.4 1"/>
+  <path d="M12 30h16M13 30h14v14H13z"/><path d="M18 44v-6a2 2 0 0 1 4 0v6"/>
+  <path d="M9 44h22M10 44h20v22H10z"/><path d="M16 66V55a4 4 0 0 1 8 0v11"/>
+  <path d="M5 66h30v5H5zM2 71h36v6H2z"/>
+ </symbol>
+ <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></symbol>
+ <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+ <symbol id="srch" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.6"/></symbol>
+</svg>
+
+<div id="site-header"></div>
+
+<!-- KATEGORİ -->
+<style>
+.kh{background:var(--tile);border-bottom:1px solid var(--line)}
+.bc{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mute);padding-top:24px}
+.bc a:hover{color:var(--ink)}.bc span{opacity:.5}
+.khg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center;padding-block:22px 40px}
+.khg .n{font-size:13px;color:var(--red2);font-weight:500}
+.khg h1{font-size:clamp(40px,5.4vw,72px);margin:10px 0 14px}
+.khg p{margin:0;color:var(--mute);font-size:17px;max-width:58ch}
+.kic{width:clamp(110px,14vw,170px);aspect-ratio:1;border-radius:50%;background:var(--bg);display:grid;place-items:center;color:var(--red2);box-shadow:inset 0 0 0 1px var(--line),0 30px 60px -30px rgba(110,11,22,.4)}
+.kic svg{width:52%;height:52%}
+@media(max-width:640px){.khg{grid-template-columns:1fr}.kic{display:none}}
+.kb{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(24px,3.5vw,48px);padding-block:36px 80px}
+.fl{position:sticky;top:160px;align-self:start;display:grid;gap:26px;max-height:calc(100vh - 180px);overflow:auto;padding-right:4px}
+.fl h3{font-family:Jost,sans-serif;font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--mute);margin:0 0 10px}
+.fl .kls a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;font-size:14px}
+.fl .kls a:hover{background:var(--tile)}
+.fl .kls a.on{background:color-mix(in srgb,var(--red2) 9%,var(--bg));color:var(--red2);font-weight:500}
+.fl .kls svg{width:22px;height:22px;flex:none;color:var(--red2)}
+.fl .kls small{margin-left:auto;font-size:12px;color:var(--mute)}
+.rad{display:grid;gap:4px}
+.rad label{display:flex;align-items:center;gap:10px;min-height:38px;padding:0 10px;border-radius:8px;font-size:14px;cursor:pointer}
+.rad label:hover{background:var(--tile)}
+.rad input{accent-color:var(--red2);width:16px;height:16px}
+.rad small{margin-left:auto;color:var(--mute);font-size:12px}
+.prg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.prg input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font:16px Jost,sans-serif;background:var(--bg);color:var(--ink)}
+.clr{border:0;background:none;color:var(--red2);font-size:13px;text-decoration:underline;justify-self:start;min-height:32px;padding:0}
+.tbr{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.kq{display:flex;align-items:center;gap:10px;flex:1 1 220px;max-width:340px;min-height:46px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
+.kq svg{width:18px;height:18px;opacity:.55}.kq input{flex:1;border:0;background:none;font:16px Jost,sans-serif;color:var(--ink);outline:none;min-height:42px}
+.kq:focus-within{border-color:var(--ink)}
+.cnt{font-size:14px;color:var(--mute);margin-left:auto}
+.srt{min-height:46px;border:1px solid var(--line);border-radius:999px;padding:0 16px;background:var(--bg);color:var(--ink);font:14px Jost,sans-serif}
+.fbt{display:none;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font:500 14px Jost,sans-serif;color:var(--ink)}
+.fbt i[hidden]{display:none}.fbt i{font-style:normal;min-width:20px;height:20px;border-radius:999px;background:var(--red);color:#fff;font-size:11px;display:grid;place-items:center;padding:0 5px}
+.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 22px}
+.emp{grid-column:1/-1;text-align:center;padding:70px 16px;color:var(--mute);background:var(--tile);border-radius:10px}
+.emp b{display:block;font-family:"Bodoni Moda",serif;font-weight:500;font-size:28px;color:var(--ink);margin-bottom:8px}
+.emp button{margin-top:16px}
+.note{font-size:13px;color:var(--mute);margin:28px 0 0}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--d)}
+.pc{display:flex;flex-direction:column;gap:12px}
+.pc .pl{display:flex;flex-direction:column;gap:14px}
+.pc .im{position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:var(--bg);display:block}
+.pc .im svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pc:hover .im svg{transform:scale(1.06)}
+.pc.out .im svg{filter:grayscale(1);opacity:.45}
+.tg{position:absolute;top:12px;left:12px;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--red);color:#fff}
+.stk{position:absolute;right:12px;top:12px;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;padding:5px 10px 5px 8px;border-radius:999px;background:color-mix(in srgb,var(--bg) 90%,transparent);color:var(--ink);backdrop-filter:blur(6px)}
+.pc .vw{position:absolute;left:12px;right:12px;bottom:12px;text-align:center;font-size:13px;padding:11px;border-radius:999px;background:var(--bg);color:var(--ink);opacity:0;transform:translateY(8px);transition:.3s}
+.pc:hover .vw,.pc .pl:focus-visible .vw{opacity:1;transform:none}
+.pc .meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mute);margin-bottom:3px}
+.pc h3{font-family:Jost,sans-serif;font-weight:500;font-size:15px;line-height:1.4;letter-spacing:0}
+.sws{display:flex;gap:4px;margin-top:8px}.sws i{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.pr{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.pf{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px}
+.pf b{font-size:18px;font-weight:600;white-space:nowrap}.pf s{font-size:13px;color:var(--mute);white-space:nowrap}
+.pf small{width:100%;font-size:11px;color:var(--mute)}
+.add{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 16px 0 13px;border-radius:999px;border:0;background:var(--red);color:#fff;font-size:13px;font-weight:500}
+.add:hover{background:var(--red2)}.add svg{width:18px;height:18px}
+.add.off{background:var(--tile);color:var(--mute);cursor:not-allowed;padding:0 14px}
+.pc .pl:focus-visible{outline:none}.pc .pl:focus-visible .im{outline:2px solid var(--red2);outline-offset:3px}
+@media(max-width:640px){.add span{display:none}.add{padding:0;width:42px;justify-content:center}.add.off{width:auto;padding:0 10px;font-size:11px}.pf b{font-size:16px}}
+
+@media(max-width:1000px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.kb{grid-template-columns:1fr}.fl{position:static;max-height:none;display:none;background:var(--tile);border-radius:12px;padding:18px}.fl.on{display:grid}.fbt{display:inline-flex}.kq{max-width:none;flex-basis:100%;order:-1}}
+@media(max-width:640px){.pg{gap:28px 14px}.pc h3{font-size:14px}.pc .vw{display:none}.stk{top:auto;bottom:10px;right:10px}}
+</style>
+<main>
+ <section class="kh"><div class="wrap">
+  <nav class="bc" aria-label="Sayfa yolu" id="bc"></nav>
+  <div class="khg"><div><span class="n" id="kn"></span><h1 id="kt"></h1><p id="kd"></p></div><div class="kic" id="kic" aria-hidden="true"></div></div>
+ </div></section>
+ <div class="wrap kb">
+  <aside class="fl" id="fl" aria-label="Filtreler">
+   <div><h3>KATEGORİLER</h3><nav class="kls" id="kls"></nav></div>
+   <div><h3>STOK DURUMU</h3><div class="rad" id="stf"></div></div>
+   <div><h3>FİYAT ARALIĞI (₺)</h3><div class="prg"><input id="pmin" type="number" inputmode="numeric" min="0" placeholder="En az" aria-label="En az fiyat"><input id="pmax" type="number" inputmode="numeric" min="0" placeholder="En çok" aria-label="En çok fiyat"></div></div>
+   <button class="clr" id="clr">Filtreleri temizle</button>
+  </aside>
+  <div>
+   <div class="tbr">
+    <label class="kq"><svg><use href="#srch"/></svg><input id="kq" type="search" placeholder="Bu kategoride ara…" aria-label="Bu kategoride ara"></label>
+    <button class="fbt" id="fbt" aria-controls="fl" aria-expanded="false">Filtreler <i id="fn" hidden></i></button>
+    <span class="cnt" id="cnt" aria-live="polite"></span>
+    <select class="srt" id="srt" aria-label="Sırala"><option value="">Önerilen sıralama</option><option value="a">Fiyat: düşükten yükseğe</option><option value="d">Fiyat: yüksekten düşüğe</option><option value="n">İsim: A–Z</option></select>
+   </div>
+   <div class="pg" id="pg"></div>
+   <p class="note">Tüm fiyatlara KDV dahildir. Ürün adları, fiyatlar ve stok durumları örnektir.</p>
+  </div>
+ </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="data.js"></script>
+<script src="layout.js"></script>
+<script src="cart.js"></script>
+<script>
+{
+const S={q:'',s:'',min:'',max:'',o:''};
+let K=null;
+const ICG='<svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
+function head(){
+ const h=location.hash.slice(1)||'tumu';K=h==='tumu'?null:kbul(h);
+ const bilinmez=h!=='tumu'&&!K;
+ const t=bilinmez?'Kategori bulunamadı':K?K.n:'Tüm Ürünler';
+ document.title=t+' · İzmir Çiçek Malzemeleri';
+ $('#bc').innerHTML=`<a href="index.html">Ana sayfa</a><span>/</span>${K?`<a href="kategori.html#tumu">Ürünler</a><span>/</span>${K.n}`:'Ürünler'}`;
+ $('#kt').textContent=t;
+ $('#kd').textContent=bilinmez?'Aradığınız kategori kaldırılmış ya da adı değişmiş olabilir. Soldaki listeden bir kategori seçebilirsiniz.':K?K.d:'İzmir Çiçek Malzemeleri\'nin bütün kategorilerindeki ürünler. Kategori, stok durumu ve fiyata göre süzebilirsiniz.';
+ $('#kic').innerHTML=K?`<svg viewBox="0 0 48 48">${IC[K.id]('currentColor')}</svg>`:ICG;
+ $('#kq').placeholder=K?'Bu kategoride ara…':'Tüm ürünlerde ara…';
+ $('#kls').innerHTML=`<a href="kategori.html#tumu" class="${!K&&!bilinmez?'on':''}">${ICG}Tüm ürünler<small>${P.length}</small></a>`+C.map(c=>`<a href="${klink(c)}" class="${K===c?'on':''}"><svg viewBox="0 0 48 48">${IC[c.id]('currentColor')}</svg>${c.n}<small>${P.filter(p=>p.cat===c.id).length}</small></a>`).join('');
+ render();
+}
+function list(){
+ const w=norm(S.q).split(/\s+/).filter(Boolean),mn=+S.min||0,mx=+S.max||Infinity;
+ let r=P.filter(p=>(!K||p.cat===K.id)&&(!S.s||p.st===S.s)&&p.f>=mn&&p.f<=mx&&w.every(x=>norm(p.n+' '+cat(p.cat).n+' '+p.col+' '+p.kod).includes(x)));
+ if(S.o==='a')r=[...r].sort((a,b)=>a.f-b.f);if(S.o==='d')r=[...r].sort((a,b)=>b.f-a.f);if(S.o==='n')r=[...r].sort((a,b)=>a.n.localeCompare(b.n,'tr'));
+ return r;
+}
+function render(){
+ const base=P.filter(p=>!K||p.cat===K.id);
+ $('#kn').textContent=base.length+' ürün'+(K?'':' · '+C.length+' kategori');
+ $('#stf').innerHTML=[['','Tümü',base.length],...Object.entries(ST).map(([k,v])=>[k,v.l,base.filter(p=>p.st===k).length,v.d])].map(([k,l,n,d])=>`<label><input type="radio" name="st" value="${k}" ${S.s===k?'checked':''}>${d?`<i class="dot" style="--d:${d}"></i>`:''}${l}<small>${n}</small></label>`).join('');
+ const r=list();
+ $('#cnt').textContent=r.length+' ürün listeleniyor';
+ const n=[S.s,S.min,S.max,S.q].filter(Boolean).length;$('#fn').hidden=!n;$('#fn').textContent=n;
+ $('#pg').innerHTML=r.length?r.map(card).join(''):`<div class="emp"><b>Ürün bulunamadı</b>${S.q?`“${esc(S.q)}” için `:''}bu filtrelere uygun ürün yok.<br><button class="cta" id="clr2">Filtreleri temizle</button></div>`;
+}
+const temizle=()=>{Object.assign(S,{q:'',s:'',min:'',max:''});$('#kq').value=$('#pmin').value=$('#pmax').value='';render()};
+$('#kq').addEventListener('input',e=>{S.q=e.target.value.trim();render()});
+$('#stf').addEventListener('change',e=>{S.s=e.target.value;render()});
+$('#pmin').addEventListener('input',e=>{S.min=e.target.value;render()});
+$('#pmax').addEventListener('input',e=>{S.max=e.target.value;render()});
+$('#srt').onchange=e=>{S.o=e.target.value;render()};
+$('#clr').onclick=temizle;
+document.addEventListener('click',e=>{if(e.target.id==='clr2')temizle()});
+$('#fbt').onclick=()=>{const o=$('#fl').classList.toggle('on');$('#fbt').setAttribute('aria-expanded',o)};
+/* üst menüdeki aramadan gelen sorgu */
+window.siteAra=q=>{S.q=q;$('#kq').value=q;render();$('#kq').scrollIntoView({block:'center'})};
+const alSorgu=()=>{try{const q=sessionStorage.getItem('icm-q');if(q!==null){sessionStorage.removeItem('icm-q');S.q=q;$('#kq').value=q}}catch(e){}};
+addEventListener('hashchange',()=>{alSorgu();head();scrollTo(0,0)});
+alSorgu();head();
+}
+</script>
+</body>
+</html>

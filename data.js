@@ -22,6 +22,28 @@ const C=[
  ['mum','Mum & Dekor','#b8893a','Parafin, LED','Yerli','Masa, sunum ve organizasyon dekoru','Yanan mumu gözetimsiz bırakmayın; çiçeklerden uzak tutun.'],
  ['hediye','Hediyelik & Aksesuar','#7a1838','Peluş, karton','İthal','Buket ve kutu süsü','Kuru ortamda saklayın.']
 ].map(([id,n,c,mz,mn,ku,ba])=>({id,n,c,mz,mn,ku,ba}));
+/* kategori linkleri ve tanıtım metinleri */
+const SLUG={yapay:'yapay-cicekler',yesil:'yapay-yesillik',saksi:'saksi-vazo',oasis:'floral-kopuk',kurdele:'kurdele-ambalaj',sepet:'cicek-sepetleri',kutu:'cicek-kutulari',kuru:'kuru-cicekler',sok:'soklanmis-cicekler',gelin:'gelin-buketi',celenk:'celenk-malzemeleri',tel:'tel-bant-aparat',ekipman:'makas-ekipman',mum:'mum-dekor',hediye:'hediyelik-aksesuar'};
+const DESC={
+ yapay:'Gerçeğinden ayırt edilemeyen güller, şakayıklar, orkideler ve lalelerle solmayan buketler ve aranjmanlar hazırlayın.',
+ yesil:'Okaliptustan sarmaşığa, monsteradan eğrelti otuna; aranjmanları tamamlayan yapay yeşillik ve dallar.',
+ saksi:'Seramik, cam ve beton görünümlü saksı ve vazolar; aranjmandan masa dekoruna her sunum için.',
+ oasis:'Canlı çiçek için ıslak, yapay çiçek için kuru floral köpükler ve hazır köpük formları.',
+ kurdele:'Saten kurdeleler, kraft ve Kore usulü buket kağıtları; buket ve hediye paketlemesinin bütün malzemeleri.',
+ sepet:'El örgüsü hasır ve rattan sepetlerle aranjman ve hediye sepetleri hazırlayın.',
+ kutu:'Silindir, kalp ve kitap tipi çiçek kutuları; kutu aranjmanları ve özel gün hediyeleri için.',
+ kuru:'Pampas otu, lavanta ve doğal kurutulmuş bitkilerle bohem ve kalıcı dekorlar.',
+ sok:'Yıllarca formunu koruyan şoklanmış gül, fanus ve yosunlar; bakım gerektirmeyen doğal güzellik.',
+ gelin:'Buket tutucular, inci iğneler ve gelin buketi için gereken bütün küçük ayrıntılar.',
+ celenk:'Açılış, tören ve anma çelenkleri için ayaklar, köpükler ve çelenk malzemeleri.',
+ tel:'Floral bantlar, çiçekçi telleri ve aparatlar; buketin görünmeyen ama vazgeçilmez kahramanları.',
+ ekipman:'Profesyonel çiçek makasları, diken temizleyiciler ve çiçekçi ekipmanları.',
+ mum:'Sütun mumlar, LED mumlar ve dekor ürünleriyle masa ve organizasyon süslemeleri.',
+ hediye:'Peluşlar, not kartları ve buket aksesuarlarıyla hediyeye son dokunuş.'};
+C.forEach(c=>{c.slug=SLUG[c.id];c.d=DESC[c.id]});
+const klink=c=>'kategori.html#'+c.slug;
+const kbul=slug=>C.find(c=>c.slug===slug);
+const norm=t=>String(t).toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
 const ST={
  v:{l:'Stokta',d:'#2f9a5c',m:'Hemen gönderime hazır',s:'Saat 15:00\'e kadar gelen talepler aynı gün kargoya verilir.'},
  a:{l:'Az kaldı',d:'#d08a1e',m:'Sınırlı stok',s:'Stok azaldı; toplu alım için önceden bilgi almanızı öneririz.'},
@@ -103,4 +125,5 @@ const badge=p=>`<span class="stk"><i class="dot" style="--d:${ST[p.st].d}"></i>$
 const $=s=>document.querySelector(s);
 const plink=p=>'urun.html#p-'+p.id;
 const card=p=>`<article class="pc${p.st==='y'?' out':''}"><a class="pl" href="${plink(p)}"><span class="im">${art(p)}${p.tag?`<span class="tg">${p.tag}</span>`:''}${badge(p)}<span class="vw">Ürünü incele</span></span><span><span class="meta"><span>${cat(p.cat).n}</span><span>${p.kod}</span></span><h3>${p.n}</h3><span class="sws">${cols(p).filter(n=>SW[n]).slice(0,5).map(n=>`<i style="background:${SW[n]}" title="${n}"></i>`).join('')}</span></span></a><div class="pr"><span class="pf"><b>${tl(p.f)}</b>${p.e?`<s>${tl(p.e)}</s>`:''}<small>KDV dahil · ${p.pk}</small></span>${satilir(p)?`<button class="add" data-add="${p.id}" aria-label="${p.n} sepete ekle">${ICART}<span>Ekle</span></button>`:`<button class="add off" disabled>${p.st==='y'?'Tükendi':'Yakında'}</button>`}</div></article>`;
-const onScrollHeader=()=>{const h=$('#hdr');if(!h||h.dataset.fixed)return;const f=()=>h.classList.toggle('solid',scrollY>40);addEventListener('scroll',f,{passive:true});f()};
+const onScrollHeader=()=>{const f=()=>document.documentElement.classList.toggle('hsc',scrollY>8);addEventListener('scroll',f,{passive:true});f()};
+const _old_onScrollHeader=()=>{const h=$('#hdr');if(!h||h.dataset.fixed)return;const f=()=>h.classList.toggle('solid',scrollY>40);addEventListener('scroll',f,{passive:true});f()};
